@@ -22,14 +22,16 @@ jobs:
     - name: Instalar dependências
       run: npm install
 
-    - name: Iniciar a API em background
+    - name: Setup k6
+      uses: grafana/setup-k6-action@v1
+
+    - name: Iniciar a API
       run: node src/server.js &
 
     - name: Esperar a API subir
       run: sleep 5
 
-    - name: Rodar Teste de Carga (k6)
-      uses: grafana/k6-action@v0.3.0
+    - name: Rodar Teste de Carga
+      uses: grafana/run-k6-action@v1
       with:
-        filename: tests/performance/smoke.js
-        flags: --network="host"
+        path: tests/performance/smoke.js
